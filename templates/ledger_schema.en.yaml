@@ -1,0 +1,92 @@
+# Ledger column definitions
+# owner: human = only humans write (the AI never overwrites) / ai = the operational-lead AI writes / independent_ai = results of an independent evaluator AI, transcribed by the operational lead
+# One record per row. Never delete excluded records; record the exclusion reason.
+columns:
+  - name: record_id
+    owner: ai
+    description: Unique ID within the ledger (e.g. PMID:12345678, otherwise a serial number)
+  - name: title
+    owner: ai
+  - name: authors
+    owner: ai
+  - name: year
+    owner: ai
+  - name: journal
+    owner: ai
+  - name: doi
+    owner: ai
+  - name: pmid
+    owner: ai
+  - name: source_database
+    owner: ai
+    description: Where the record came from (database name, search date)
+  - name: duplicate_of
+    owner: ai
+    description: For a duplicate record, the record_id of the copy that is kept. Link multiple reports of the same study via linked_reports
+  - name: linked_reports
+    owner: ai
+    description: record_ids of related reports of the same study (separated by ;)
+  - name: criteria_version
+    owner: ai
+    description: Version of the eligibility criteria used for the judgment
+  - name: screen1_ai_a
+    owner: independent_ai
+    allowed: [include, exclude, unclear]
+  - name: screen1_ai_a_reason
+    owner: independent_ai
+  - name: screen1_ai_b
+    owner: independent_ai
+    allowed: [include, exclude, unclear]
+  - name: screen1_ai_b_reason
+    owner: independent_ai
+  - name: screen1_human_check
+    owner: human
+    allowed: [endorse, revise, discuss]
+    description: Human endorsement / revision / needs discussion
+  - name: screen1_human_date
+    owner: human
+  - name: screen1_human_revision
+    owner: human
+    description: Content of the revision
+  - name: fulltext_status
+    owner: ai
+    allowed: [obtained, requested, not_obtained, not_stored]
+    description: not_stored = obtained but saving failed (do not proceed silently)
+  - name: fulltext_filename
+    owner: ai
+    description: "Naming rule: PMID_<PMID>_<first-author-surname>_<publication-year>.pdf"
+  - name: fulltext_location
+    owner: ai
+    description: Link to the storage location
+  - name: screen2_ai_a
+    owner: independent_ai
+    allowed: [include, exclude, unclear]
+  - name: screen2_ai_a_reason
+    owner: independent_ai
+  - name: screen2_ai_b
+    owner: independent_ai
+    allowed: [include, exclude, unclear]
+  - name: screen2_ai_b_reason
+    owner: independent_ai
+  - name: screen2_human_check
+    owner: human
+    allowed: [endorse, revise, discuss]
+  - name: screen2_human_date
+    owner: human
+  - name: screen2_human_revision
+    owner: human
+  - name: final_decision
+    owner: human
+    allowed: [include, exclude]
+    description: Finalised only after human endorsement/adjudication. The AI proposes only
+  - name: exclusion_reason_category
+    owner: human
+    description: Category of the confirmed exclusion reason (feeds directly into the flow diagram and supplementary materials). Never adopt an AI's stated reason as the confirmed reason as-is
+  - name: extraction_status
+    owner: ai
+    allowed: [not_started, drafted, human_checked]
+  - name: rob_status
+    owner: ai
+    allowed: [not_started, drafted, human_checked]
+  - name: notes
+    owner: ai
