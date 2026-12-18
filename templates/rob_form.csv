@@ -1,0 +1,2 @@
+record_id,tool,tool_version,domain,judgment,justification,source_location,assessor,assessment_date,human_check,human_revision,notes
+EXAMPLE-001,(example) RoB 2,as specified in protocol,(example) Randomization process,Some concerns,(quote/paraphrase with location),"p.2, Methods",AI system A,2026-01-03,,,Example row — delete before use. Overall judgment rule is decided by humans in advance and recorded in methods_log.md; apply it mechanically and record exceptions with reasons.
