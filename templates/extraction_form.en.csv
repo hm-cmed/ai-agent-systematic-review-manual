@@ -1,0 +1,2 @@
+record_id,item_name,item_definition_version,value,unit,source_location,extractor,extraction_date,human_check,human_revision,notes
+EXAMPLE-001,(example) sample size,v1.0,100,participants,"Table 1, p.3",AI system A,2026-01-03,,,Example row — delete before use. Distinguish 'not reported' from 'not readable' in value/notes; never guess numbers.
