@@ -1,0 +1,48 @@
+{
+  "protocol_version": "1.0.0",
+  "batch_id": "demo-01",
+  "stage": "primary",
+  "criteria_version": "SIM-1",
+  "evaluator_id": "B",
+  "run_id": "sim-b",
+  "model": "synthetic-fixture",
+  "run_date": "2026-12-18",
+  "results": [
+    {
+      "record_id": "S1",
+      "decision": "include",
+      "reason": "Both requirements stated",
+      "criteria_items_checked": {
+        "population": "met",
+        "training": "met"
+      }
+    },
+    {
+      "record_id": "S2",
+      "decision": "exclude",
+      "reason": "Only nursing students",
+      "criteria_items_checked": {
+        "population": "not_met",
+        "training": "met"
+      }
+    },
+    {
+      "record_id": "S3",
+      "decision": "include",
+      "reason": "Assumed medical clerkship",
+      "criteria_items_checked": {
+        "population": "met",
+        "training": "met"
+      }
+    },
+    {
+      "record_id": "S4",
+      "decision": "exclude",
+      "reason": "No score reported",
+      "criteria_items_checked": {
+        "population": "met",
+        "training": "met"
+      }
+    }
+  ]
+}

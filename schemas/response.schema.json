@@ -1,0 +1,119 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Screening response with provenance",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "protocol_version": {
+      "const": "1.0.0"
+    },
+    "batch_id": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.:/-]{0,127}$"
+    },
+    "stage": {
+      "enum": [
+        "primary",
+        "secondary"
+      ]
+    },
+    "criteria_version": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "evaluator_id": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.:/-]{0,127}$"
+    },
+    "run_id": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.:/-]{0,127}$"
+    },
+    "model": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "run_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "results": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "record_id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.:/-]{0,127}$"
+          },
+          "decision": {
+            "enum": [
+              "include",
+              "exclude",
+              "unclear"
+            ]
+          },
+          "reason": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "criteria_items_checked": {
+            "type": "object",
+            "minProperties": 1,
+            "propertyNames": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.:/-]{0,127}$"
+            },
+            "additionalProperties": {
+              "enum": [
+                "met",
+                "not_met",
+                "unknown"
+              ]
+            }
+          },
+          "source_location": {
+            "type": "string",
+            "pattern": "\\S"
+          }
+        },
+        "required": [
+          "record_id",
+          "decision",
+          "reason",
+          "criteria_items_checked"
+        ]
+      }
+    }
+  },
+  "required": [
+    "protocol_version",
+    "batch_id",
+    "stage",
+    "criteria_version",
+    "evaluator_id",
+    "run_id",
+    "model",
+    "run_date",
+    "results"
+  ],
+  "if": {
+    "properties": {
+      "stage": {
+        "const": "primary"
+      }
+    }
+  },
+  "else": {
+    "properties": {
+      "results": {
+        "items": {
+          "required": [
+            "source_location"
+          ]
+        }
+      }
+    }
+  }
+}

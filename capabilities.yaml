@@ -1,0 +1,28 @@
+version: "1.0.0"
+# Record status, evidence and date per environment in the private methods log.
+statuses: [verified, unavailable, untested]
+capabilities:
+  repository:
+    probe: "Open the entry and a referenced file at the same revision."
+    fallback: "必要部分を添付 / Attach required files."
+  files:
+    probe: "Write and reopen a synthetic CSV in private scratch storage."
+    fallback: "表を返し人が保存 / Return a table for manual saving."
+  shared_ledger:
+    probe: "Check access and revision without editing live rows."
+    fallback: "差分案を渡す / Give the owner a proposed diff."
+  pdf:
+    probe: "Retrieve a permitted test PDF and check its identity after saving."
+    fallback: "DOIと取得状況を渡す / Report DOI and retrieval status."
+  ocr:
+    probe: "Check a known image-only page in the target language."
+    fallback: "原画像を人が確認 / Route uncertain fields to a human."
+  independent_review:
+    probe: "Confirm isolated inputs, service terms and separate evaluator identities."
+    fallback: "個別に依頼文を渡す / Prepare separate blinded packets for human dispatch."
+  validation:
+    probe: "Run the synthetic checks and record actual output."
+    fallback: "IDごとに手動照合 / Reconcile by ID manually."
+  scheduling:
+    probe: "Inspect scheduling availability without creating a job."
+    fallback: "都度起動 / Start each report manually."

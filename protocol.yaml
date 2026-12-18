@@ -1,0 +1,30 @@
+version: "1.0.0"
+scope: review_operations
+entry: START_HERE.md
+capabilities: capabilities.yaml
+roles: [lead, independent_evaluator, human]
+# Dependencies apply per record or analysis set. Stages may overlap across records.
+stages:
+  setup: {after: [], owner: lead, requires_human: [criteria, storage, terms, evaluator_plan]}
+  primary: {after: [setup], owner: independent_evaluator, runs: 2, requires_human: [primary_confirmation]}
+  retrieval: {after: [setup], owner: lead, requires_human: [close_unobtainable]}
+  secondary: {after: [primary, retrieval], owner: independent_evaluator, runs: 2, requires: [verified_full_text], requires_human: [eligibility, exclusion_reason_if_excluded]}
+  extraction: {after: [secondary], owner: lead, requires: [confirmed_include], requires_human: [item_definitions, extracted_values]}
+  rob: {after: [secondary], owner: independent_evaluator, runs: 2, requires: [confirmed_include], requires_human: [tool_and_rules, final_judgment]}
+  analysis_check: {after: [extraction, rob], owner: lead, requires_human: [analysis_plan, canonical_results]}
+  reporting: {after: [analysis_check], owner: lead, requires_human: [claims, publication, registration]}
+always_require_human: [criteria_change, automated_exclusion, adjudication, external_transfer, irreversible_action]
+screening:
+  request: schemas/request.schema.json
+  response: schemas/response.schema.json
+  instructions: SCREENING.md
+  missing: pending
+  primary_include: retrieve_for_full_text_review
+  ledger_key: record_id
+  run_key: [batch_id, stage, criteria_version, evaluator_id, run_id]
+  preserve: [original_request, raw_response, criteria_items_checked, methods_log]
+ledger:
+  schema: templates/ledger_schema.yaml
+  write_owner: lead
+  protected_owner: human
+handoff: HANDOFF.md

@@ -23,3 +23,9 @@ If an exception is allowed (e.g. a study handling only a public dataset), record
 | Date | Stage | Request file | Model / version | Number of records | Where results are stored |
 |---|---|---|---|---|---|
 |  |  |  |  |  |  |
+
+## Run provenance
+
+| Manual commit / protocol version | Stage / batch ID | Criteria version | Evaluator / run ID | Raw response location | Capability evidence / limitations |
+|---|---|---|---|---|---|
+| | | | | | |

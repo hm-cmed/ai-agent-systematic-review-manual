@@ -2,7 +2,7 @@
 
 > 日本語版 / Japanese version: [`FOR_AGENTS.md`](FOR_AGENTS.md)
 
-If you are an AI agent given this repository, do not stop at summarizing it. Read in the order below, then act.
+Operational leads follow the reading order below and act within the assignment. Select your role in [START_HERE.md](START_HERE.md) first. Independent evaluators use only their blinded packet and stop reading here.
 
 ## 0. First checks
 
@@ -26,6 +26,8 @@ If you are an AI agent given this repository, do not stop at summarizing it. Rea
 7. `docs/en/06-legal-and-governance.md`
 8. `docs/en/07-failure-modes.md`
 9. All files in `templates/` and `prompts/` (English versions end in `.en.*`)
+
+Use [capabilities.yaml](capabilities.yaml) to log actual capabilities and [protocol.yaml](protocol.yaml) for per-record dependencies. Use [SCREENING.md](SCREENING.md) for the optional structured format. Retain the raw element checks separately from the ledger. Before a change of lead, complete [HANDOFF.md](HANDOFF.md) privately. For synthetic trials use [COMPATIBILITY.md](COMPATIBILITY.md).
 
 ## 2. Governance rules (non-negotiable)
 

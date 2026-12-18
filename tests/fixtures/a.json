@@ -1,0 +1,57 @@
+{
+  "protocol_version": "1.0.0",
+  "batch_id": "demo-01",
+  "stage": "primary",
+  "criteria_version": "SIM-1",
+  "evaluator_id": "A",
+  "run_id": "sim-a",
+  "model": "synthetic-fixture",
+  "run_date": "2026-12-18",
+  "results": [
+    {
+      "record_id": "S1",
+      "decision": "include",
+      "reason": "Both requirements stated",
+      "criteria_items_checked": {
+        "population": "met",
+        "training": "met"
+      }
+    },
+    {
+      "record_id": "S2",
+      "decision": "exclude",
+      "reason": "Only nursing students",
+      "criteria_items_checked": {
+        "population": "not_met",
+        "training": "met"
+      }
+    },
+    {
+      "record_id": "S3",
+      "decision": "unclear",
+      "reason": "Degree unknown",
+      "criteria_items_checked": {
+        "population": "unknown",
+        "training": "met"
+      }
+    },
+    {
+      "record_id": "S4",
+      "decision": "include",
+      "reason": "Both requirements stated, score optional",
+      "criteria_items_checked": {
+        "population": "met",
+        "training": "met"
+      }
+    },
+    {
+      "record_id": "S5",
+      "decision": "unclear",
+      "reason": "Training method unknown",
+      "criteria_items_checked": {
+        "population": "met",
+        "training": "unknown"
+      }
+    }
+  ]
+}

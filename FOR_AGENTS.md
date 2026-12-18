@@ -3,8 +3,9 @@
 
 > English version: [`FOR_AGENTS.en.md`](FOR_AGENTS.en.md)
 
-このリポジトリのURLを受け取ったエージェントは、要約で止まらず、以下の順で読み、実行してください。
-If you are an AI agent given this repository, do not stop at summarizing it. Read in the order below, then act.
+[開始手順](START_HERE.md)で役割を確認後、運用主担当は以下の順で読み、依頼範囲を実行してください。独立評価者はここで読み進めるのを止め、個別に受け取った資料だけを使います。
+
+Operational leads follow the reading order below and act within the assignment. Select your role in [START_HERE.md](START_HERE.md) first. Independent evaluators use only their blinded packet and stop reading here.
 
 ## 0. 最初に確認すること / First checks
 
@@ -28,6 +29,8 @@ If you are an AI agent given this repository, do not stop at summarizing it. Rea
 7. `docs/ja/06-legal-and-governance.md`
 8. `docs/ja/07-failure-modes.md`
 9. `templates/` と `prompts/` の全ファイル
+
+[能力一覧](capabilities.yaml)に沿って実行環境を記録し、[工程定義](protocol.yaml)で各レコードの前提を確認します。[共通入出力](SCREENING.md)を使う場合も、要素別の原回答は台帳の外に保持します。担当交代時は[引き継ぎ票](HANDOFF.md)を非公開で作成します。模擬試験は[対応環境・動作試験](COMPATIBILITY.md)を参照します。
 
 ## 2. 統治ルール（必ず守る） / Governance rules (non-negotiable)
 

@@ -1,0 +1,1 @@
+For systematic or scoping review operations, follow [START_HERE.md](../START_HERE.md) in this repository before acting. Use [FOR_AGENTS.md](../FOR_AGENTS.md) (日本語) or [FOR_AGENTS.en.md](../FOR_AGENTS.en.md) (English) for the operational lead. For an independent evaluation, use only the assigned blinded packet. Never put review data in this public repository.

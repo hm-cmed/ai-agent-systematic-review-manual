@@ -1,5 +1,5 @@
-# AGENTS.md
+# Review operations / レビュー運用
 
-このリポジトリを受け取ったAIエージェントは、まず `FOR_AGENTS.md` を読み、その指示（必読順序、統治ルール、運用開始時に作るもの、人の承認が要る節目）に従ってください。要約で止まらないでください。
+システマティックレビュー・スコーピングレビューの運用時は [START_HERE.md](START_HERE.md) で役割を確認し、運用主担当は [FOR_AGENTS.md](FOR_AGENTS.md) に従って依頼範囲を実行してください。独立評価者は割り当てられた資料だけを使います。
 
-AI agents receiving this repository: read `FOR_AGENTS.md` first and follow it (required reading order, governance rules, project set-up, human approval gates). An English version is in `FOR_AGENTS.en.md`. Do not stop at summarizing.
+For systematic or scoping review operations, follow [START_HERE.md](START_HERE.md) in this repository before acting. Use [FOR_AGENTS.md](FOR_AGENTS.md) (日本語) or [FOR_AGENTS.en.md](FOR_AGENTS.en.md) (English) for the operational lead. For an independent evaluation, use only the assigned blinded packet. Never put review data in this public repository.

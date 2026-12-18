@@ -1,0 +1,38 @@
+{
+  "protocol_version": "1.0.0",
+  "batch_id": "demo-01",
+  "stage": "primary",
+  "criteria_version": "SIM-1",
+  "criteria_text": "架空の動作試験。医学生を対象に模擬患者による面接練習を行う研究を含める。両要件が必須。得点の報告は任意。Synthetic trial. Require medical students and simulated-patient interview practice. Scores are optional.",
+  "required_items": [
+    "population",
+    "training"
+  ],
+  "records": [
+    {
+      "record_id": "S1",
+      "title": "Interview skills",
+      "abstract": "Medical students practised interviews with simulated patients."
+    },
+    {
+      "record_id": "S2",
+      "title": "Nursing interviews",
+      "abstract": "Only nursing students practised interviews with simulated patients."
+    },
+    {
+      "record_id": "S3",
+      "title": "Clerkship",
+      "abstract": "Clerkship learners practised interviews with simulated patients. Degree programme unspecified."
+    },
+    {
+      "record_id": "S4",
+      "title": "Feedback",
+      "abstract": "Medical students practised interviews with simulated patients. No score reported."
+    },
+    {
+      "record_id": "S5",
+      "title": "Practice session",
+      "abstract": "Medical students participated. The interview format was not described."
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Blinded screening request",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "protocol_version": {
+      "const": "1.0.0"
+    },
+    "batch_id": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.:/-]{0,127}$"
+    },
+    "stage": {
+      "enum": [
+        "primary",
+        "secondary"
+      ]
+    },
+    "criteria_version": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "criteria_text": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "required_items": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.:/-]{0,127}$"
+      },
+      "uniqueItems": true
+    },
+    "records": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "record_id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.:/-]{0,127}$"
+          },
+          "title": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "abstract": {
+            "type": "string"
+          },
+          "fulltext_ref": {
+            "type": "string",
+            "pattern": "\\S"
+          }
+        },
+        "required": [
+          "record_id",
+          "title"
+        ]
+      }
+    }
+  },
+  "required": [
+    "protocol_version",
+    "batch_id",
+    "stage",
+    "criteria_version",
+    "criteria_text",
+    "required_items",
+    "records"
+  ],
+  "if": {
+    "properties": {
+      "stage": {
+        "const": "primary"
+      }
+    }
+  },
+  "then": {
+    "properties": {
+      "records": {
+        "items": {
+          "required": [
+            "abstract"
+          ],
+          "not": {
+            "required": [
+              "fulltext_ref"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "else": {
+    "properties": {
+      "records": {
+        "items": {
+          "required": [
+            "fulltext_ref"
+          ]
+        }
+      }
+    }
+  }
+}

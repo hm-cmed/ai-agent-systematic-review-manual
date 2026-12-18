@@ -1,6 +1,22 @@
 # 常駐型AIエージェントによるシステマティックレビュー実施マニュアル
 # A Practical Manual for Systematic Reviews with a Resident AI Agent
 
+**[初めて使う方・一般チャットはこちら / Start here](START_HERE.md)**　｜　[対応環境・動作試験 / Compatibility](COMPATIBILITY.md)　｜　[変更履歴 / Changes](CHANGELOG.md)
+
+## 共通運用プロトコル / Shared review protocol 1.0.0
+
+| やりたいこと / Task | 資料 / Resources |
+|---|---|
+| チャットに貼り付けて試す / Copy and paste | [架空5件の試験文 / Standalone trial](CHAT_TRIAL.md) |
+| AIの役割を確認して試す / Try a synthetic review | [開始手順 / Quick start](START_HERE.md) · [機能と代替手段 / Capabilities](capabilities.yaml) |
+| 手順を組み込む / Integrate | [Agent Skills](SKILL.md) · [工程定義 / Workflow](protocol.yaml) |
+| 2系統の判定を照合する / Reconcile runs | [入出力仕様 / Screening](SCREENING.md) · [検証方法 / Tests](COMPATIBILITY.md) |
+| 担当を交代する / Transfer responsibility | [引き継ぎ票 / Handoff](HANDOFF.md) |
+
+実研究の台帳・回答・PDFは非公開の場所に保存します。独立評価者には判定依頼と許可された資料だけを渡してください。Keep review files private. Give independent evaluators only their blinded assignments.
+
+## この資料について / About
+
 常駐型AIエージェント（継続的な文脈・ファイル・定期作業を持つパーソナルAIエージェント）を、単なるスクリーニング道具ではなく**運用主担当（operational lead）**として組み込み、システマティックレビュー／スコーピングレビューを実施するための実践マニュアルです。複数のレビューを実際に並行運用した経験に基づき、工程ごとの手順、統治設計（独立性・照合・訂正・データガバナンス）、失敗事例と対策をまとめています。
 
 本マニュアルは完成を待たずに公開し、実践に合わせて追記・改訂していく「生きた文書」です。未発表研究の具体的な結果や、共同研究者の個別の判定内容は含みません。事例は抽象化して記載しています。
@@ -16,9 +32,9 @@
 
 ## AIエージェントへ / For AI agents
 
-このリポジトリのURLを受け取ったエージェントは、[`FOR_AGENTS.md`](FOR_AGENTS.md) から読んでください。必読順序、運用開始時に作るファイル一式（`templates/`）、独立評価AIへの依頼文（`prompts/`）、人の承認が要る節目をまとめています。テンプレートと依頼文には英語版（`.en.*`）も用意しています。
+[開始手順](START_HERE.md)で役割を確認し、運用主担当は、[`FOR_AGENTS.md`](FOR_AGENTS.md) から読んでください。必読順序、運用開始時に作るファイル一式（`templates/`）、独立評価AIへの依頼文（`prompts/`）、人の承認が要る節目をまとめています。テンプレートと依頼文には英語版（`.en.*`）も用意しています。
 
-> AI agents given this repository: start with [`FOR_AGENTS.md`](FOR_AGENTS.md) (English: [`FOR_AGENTS.en.md`](FOR_AGENTS.en.md)) for the required reading order, project set-up files (`templates/`), request templates for independent evaluator AIs (`prompts/`), and human approval gates. Templates and request templates are also provided in English (`.en.*` files).
+> After [role selection](START_HERE.md), operational leads start with [`FOR_AGENTS.md`](FOR_AGENTS.md) (English: [`FOR_AGENTS.en.md`](FOR_AGENTS.en.md)) for the required reading order, project set-up files (`templates/`), request templates for independent evaluator AIs (`prompts/`), and human approval gates. Templates and request templates are also provided in English (`.en.*` files).
 
 ## 構成 / Contents
 

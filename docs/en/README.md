@@ -1,5 +1,7 @@
 # A Practical Manual for Systematic Reviews with a Resident AI Agent
 
+**[Start here](../../START_HERE.md)** · [Compatibility and tests](../../COMPATIBILITY.md) · [Screening exchange](../../SCREENING.md) · [Handoff](../../HANDOFF.md)
+
 This manual describes how to embed a resident (persistent, context-aware) AI agent as the **operational lead** of a systematic or scoping review — not merely as a screening tool. Based on experience running several reviews in parallel, it covers step-by-step procedures, governance design (independence, cross-checking, correction, data governance), and failure modes.
 
 It is a living document, published early and updated as practice evolves. It contains no unpublished results and no individual co-reviewer judgments; examples are abstracted.
