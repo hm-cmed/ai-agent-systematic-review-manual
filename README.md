@@ -14,6 +14,12 @@
 3. **全文取得と整理をAIに任せる。** PDFのダウンロード、クラウド保存、ファイル名の統一、紙媒体をPDF化した画像からの文字認識による仮判定まで、AIが担うことで人の作業は「判断」に集中できる。
 4. **人の作業も詳細に書く。** AIに任せる部分だけでなく、人が何を決め、何を確認し、どこで責任を持つかを明記する。
 
+## AIエージェントへ / For AI agents
+
+このリポジトリのURLを受け取ったエージェントは、[`FOR_AGENTS.md`](FOR_AGENTS.md) から読んでください。必読順序、運用開始時に作るファイル一式（`templates/`）、独立評価AIへの依頼文（`prompts/`）、人の承認が要る節目をまとめています。テンプレートと依頼文には英語版（`.en.*`）も用意しています。
+
+> AI agents given this repository: start with [`FOR_AGENTS.md`](FOR_AGENTS.md) (English: [`FOR_AGENTS.en.md`](FOR_AGENTS.en.md)) for the required reading order, project set-up files (`templates/`), request templates for independent evaluator AIs (`prompts/`), and human approval gates. Templates and request templates are also provided in English (`.en.*` files).
+
 ## 構成 / Contents
 
 ### 日本語（docs/ja/）
