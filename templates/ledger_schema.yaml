@@ -1,0 +1,92 @@
+# 台帳の列定義 / Ledger column definitions
+# owner: human = 人だけが書く（AIは上書きしない）/ ai = 運用主担当AIが書く / independent_ai = 独立評価AIの結果を運用主担当が転記
+# 1レコード1行。除外したレコードも消さず、除外理由を記録する。
+columns:
+  - name: record_id
+    owner: ai
+    description: 台帳内の一意ID（例 PMID:12345678、なければ連番）
+  - name: title
+    owner: ai
+  - name: authors
+    owner: ai
+  - name: year
+    owner: ai
+  - name: journal
+    owner: ai
+  - name: doi
+    owner: ai
+  - name: pmid
+    owner: ai
+  - name: source_database
+    owner: ai
+    description: 検索で得た出所（データベース名・検索日）
+  - name: duplicate_of
+    owner: ai
+    description: 重複レコードの場合、残す側の record_id。同一試験の複数報告は linked_reports に紐付ける
+  - name: linked_reports
+    owner: ai
+    description: 同一試験の関連報告の record_id（複数は ; 区切り）
+  - name: criteria_version
+    owner: ai
+    description: 判定に使った適格基準の版
+  - name: screen1_ai_a
+    owner: independent_ai
+    allowed: [include, exclude, unclear]
+  - name: screen1_ai_a_reason
+    owner: independent_ai
+  - name: screen1_ai_b
+    owner: independent_ai
+    allowed: [include, exclude, unclear]
+  - name: screen1_ai_b_reason
+    owner: independent_ai
+  - name: screen1_human_check
+    owner: human
+    allowed: [endorse, revise, discuss]
+    description: 人の追認／修正／要合議
+  - name: screen1_human_date
+    owner: human
+  - name: screen1_human_revision
+    owner: human
+    description: 修正内容
+  - name: fulltext_status
+    owner: ai
+    allowed: [obtained, requested, not_obtained, not_stored]
+    description: not_stored = 取得したが保存に失敗（黙って進めない）
+  - name: fulltext_filename
+    owner: ai
+    description: "命名規則: PMID_<PMID>_<第一著者姓>_<発行年>.pdf"
+  - name: fulltext_location
+    owner: ai
+    description: 保存先リンク
+  - name: screen2_ai_a
+    owner: independent_ai
+    allowed: [include, exclude, unclear]
+  - name: screen2_ai_a_reason
+    owner: independent_ai
+  - name: screen2_ai_b
+    owner: independent_ai
+    allowed: [include, exclude, unclear]
+  - name: screen2_ai_b_reason
+    owner: independent_ai
+  - name: screen2_human_check
+    owner: human
+    allowed: [endorse, revise, discuss]
+  - name: screen2_human_date
+    owner: human
+  - name: screen2_human_revision
+    owner: human
+  - name: final_decision
+    owner: human
+    allowed: [include, exclude]
+    description: 人の追認・裁定を経て確定する。AIは提案まで
+  - name: exclusion_reason_category
+    owner: human
+    description: 確定した除外理由の分類（フロー図・補足資料に直結）。AIの判定理由をそのまま確定理由にしない
+  - name: extraction_status
+    owner: ai
+    allowed: [not_started, drafted, human_checked]
+  - name: rob_status
+    owner: ai
+    allowed: [not_started, drafted, human_checked]
+  - name: notes
+    owner: ai
